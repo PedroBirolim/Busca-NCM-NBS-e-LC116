@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1a1f2b;
+  --muted: #5c6679;
+  --border: #e4e8f0;
+  --navy: #162b54;
+  --pink: #e91e63;
+  --green: #22c55e;
+  --blue: #2563eb;
+  --shadow: 0 2px 10px rgba(20,30,60,0.06);
+}
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.topbar { background: var(--navy); color: #fff; box-shadow: var(--shadow); }
+.topbar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+}
+.brand-logo { height: 34px; }
+.site-title { font-weight: 600; }
+.topbar-right { color: #ff69b4; font-weight: 600; }
+.layout {
+  display: grid; grid-template-columns: 280px 1fr;
+  max-width: 1200px; margin: 18px auto; gap: 18px; padding: 0 20px;
+}
+.sidebar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow);
+}
+.sidebar-logo { height: 40px; }
+.sidebar-brand { margin-top: 8px; font-weight: 600; color: var(--navy); }
+.side-nav { margin-top: 16px; }
+.nav-item {
+  display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--text);
+  background: #f8fafc; text-decoration: none;
+}
+.nav-item.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.promo-card {
+  margin-top: 16px; background: linear-gradient(180deg, #0f172a 0%, #17213a 100%); color: #eaf0ff; border-radius: 12px; padding: 16px;
+}
+.promo-title { font-weight: 600; margin-bottom: 6px; }
+.promo-text { font-size: 13px; color: #c6d0e6; margin-bottom: 12px; }
+.btn {
+  background: #f3f4f6; border: 1px solid var(--border); color: var(--text);
+  padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+.btn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+.btn.pink { background: var(--pink); color: #fff; border-color: var(--pink); }
+.btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+.btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn.breath:hover { transform: scale(1.035); box-shadow: 0 8px 20px rgba(0,0,0,0.08); filter: brightness(1.03); }
+.content { }
+.page-header h1 { font-size: 24px; margin: 0; }
+.page-header p { color: var(--muted); margin-top: 6px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); margin-top: 14px;
+}
+.form-row { display: grid; gap: 8px; margin-bottom: 12px; }
+label { color: var(--muted); font-size: 14px; }
+select, textarea {
+  width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 10px 12px; outline: none;
+}
+select:focus, textarea:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(22,43,84,0.15); }
+.actions { display: flex; gap: 8px; }
+.results-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.status-info { color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th { background: #0f172a; color: #fff; text-align: left; padding: 10px; }
+tbody td { padding: 10px; border-top: 1px solid var(--border); }
+tbody tr:hover { background: #f9fafb; }
+.badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); }
+.badge.success { color: #0a7a36; border-color: #bde4c7; background: #eaf7ef; }
+.badge.warning { color: #a16207; border-color: #fde68a; background: #fef9c3; }
+.aviso-vigencia {
+  margin-top: 12px; background: #fff7ed; color: #7c2d12; border: 1px solid #ffedd5; border-radius: 10px; padding: 12px; display: none;
+}
+.aviso-info {
+  margin-top: 10px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; display: none;
+}
+.hint { color: var(--muted); font-size: 12px; }

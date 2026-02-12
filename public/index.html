@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Consulta NCM</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <img src="../Logo.png" alt="Pasqualino Contabilidade" class="brand-logo">
+      <span class="site-title">Sistema de Consulta NCM</span>
+      <span class="topbar-right">Reforma Tributária</span>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="../Logo.png" alt="Pasqualino Contabilidade" class="sidebar-logo">
+        <div class="sidebar-brand">Pasqualino Contabilidade</div>
+      </div>
+      <nav class="side-nav">
+        <a class="nav-item active">Dashboard</a>
+      </nav>
+      <div class="promo-card">
+        <div class="promo-title">Pasqualino Conecta</div>
+        <div class="promo-text">Evento que reúne Reforma Tributária, Gestão de Pessoas e Networking</div>
+        <button class="btn pink breath">Acessar Conecta</button>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="page-header">
+        <h1>Consulta NCM</h1>
+        <p>Sistema de consulta de códigos NCM/NBS da Reforma Tributária Brasileira</p>
+      </div>
+      <section class="card input-card">
+        <div class="form-row">
+          <label for="baseFile">Base de dados (.xlsm/.xlsx)</label>
+          <input id="baseFile" type="file" accept=".xls,.xlsx,.xlsm">
+          <small class="hint">Opcional: carregue sua Base de dados NCM.xlsm</small>
+          <div id="baseStatus" class="status-info"></div>
+        </div>
+        <div class="form-row">
+          <label for="tipoEntrada">Tipo de entrada</label>
+          <select id="tipoEntrada">
+            <option value="NCM">NCM</option>
+            <option value="NBC">NBC</option>
+            <option value="LC116">LC 116</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="entradaLote">Consulta em lote (1 por linha)</label>
+          <textarea id="entradaLote" rows="6" placeholder="Digite os códigos NCM ou NBS (um por linha, separados por vírgula ou espaço)"></textarea>
+        </div>
+        <div class="actions">
+          <button id="btnConsultar" class="btn primary breath">Consultar</button>
+          <button id="btnLimpar" class="btn breath">Limpar</button>
+        </div>
+      </section>
+      <section class="card results-card">
+        <div class="results-header">
+          <div id="statusInfo" class="status-info"></div>
+          <div class="export-actions">
+            <button id="btnExportExcel" class="btn green breath">Exportar para Excel</button>
+            <button id="btnExportTxt" class="btn blue breath">Exportar para TXT</button>
+          </div>
+        </div>
+        <table id="tabelaResultados">
+          <thead>
+            <tr>
+              <th>NCM/NBS</th>
+              <th>TIPO</th>
+              <th>ANEXO</th>
+              <th>CST</th>
+              <th>CCLASSTRIB</th>
+              <th>DESCRIÇÃO</th>
+              <th>REDUÇÃO</th>
+              <th>VIGÊNCIA</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="avisoVigencia" class="aviso-vigencia"></div>
+        <div id="avisoNenhum" class="aviso-info"></div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

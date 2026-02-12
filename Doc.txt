@@ -1,0 +1,13 @@
+https://consultancm.pasqualino.com.br/index.php
+
+Funções necessárias:
+Botão de seleção de tipo de entrada: NCM ou NBC ou LC 116
+
+Consulta em lote de tipo de entrada(1 por linha).
+Botão de consultar ou limpar
+
+Resultado padrão de consulta será cclass 000001 (tributado integralmente)
+
+verificar se o NCM está vigente, se não estiver avisar.
+
+exportar resultado para Excel (não pode ser csv, minha religião não permite) e TXT.
