@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Consulta NCM/NBS/LC116</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/front/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="brand-header">
+      <div class="logo-frame">
+        <img src="../Logo.png" alt="Pasqualino" class="brand-logo">
+      </div>
+      <div class="brand-copy">
+        <div class="brand-title">Consulta Tributaria Inteligente</div>
+        <div class="brand-subtitle">NCM, NBS e LC116 com base oficial</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="heroSection" class="hero-section">
+        <div class="hero-card">
+          <h1>Consulta de Codigos NCM/NBS/LC116</h1>
+          <p class="hero-description">
+            Digite um ou varios codigos (um por linha). O sistema retorna todos os campos disponiveis da base Excel sem omissoes.
+          </p>
+
+          <div id="baseStatus" class="base-status">Carregando base de dados...</div>
+
+          <div class="type-selector" role="radiogroup" aria-label="Tipo de codigo">
+            <label class="type-option">
+              <input type="radio" name="tipoEntrada" value="NCM" checked>
+              <span>NCM</span>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="tipoEntrada" value="NBS">
+              <span>NBS</span>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="tipoEntrada" value="LC116">
+              <span>LC116</span>
+            </label>
+          </div>
+
+          <label for="entradaCodigos" class="field-label">Consulta em lote (1 codigo por linha)</label>
+          <textarea id="entradaCodigos" rows="10" placeholder="Exemplo:
+381
+02013000
+7.02"></textarea>
+
+          <div class="action-row">
+            <button id="btnConsultar" class="btn btn-primary">Consultar</button>
+            <button id="btnLimpar" class="btn btn-secondary">Limpar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="results-section">
+        <div class="results-toolbar">
+          <div id="statusInfo" class="status-info"></div>
+          <div id="exportActions" class="export-actions hidden">
+            <button id="btnExportExcel" class="btn btn-primary">Excel</button>
+            <button id="btnExportTxt" class="btn btn-secondary">TXT</button>
+            <button id="btnExportResumo" class="btn btn-tertiary">Resumo</button>
+          </div>
+        </div>
+
+        <div id="errorBox" class="error-box hidden"></div>
+        <div id="cardsContainer" class="cards-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="/front/app.js"></script>
+</body>
+</html>
